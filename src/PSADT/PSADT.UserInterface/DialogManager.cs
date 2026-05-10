@@ -117,6 +117,18 @@ namespace PSADT.UserInterface
             {
                 state.LogAction($"Prompting the user to close application(s) ['{string.Join("', '", procsRunning.Select(static p => p.Description))}']...", LogSeverity.Info);
             }
+            else if (options.ContinueOnProcessClosure)
+            {
+                // No processes are running and ContinueOnProcessClosure is set -> skip the dialog
+                // entirely. Avoids constructing a WPF window only to immediately close it (which
+                // also produced an InvalidOperationException prior to the CloseAppsDialog fix).
+                state.LogAction("No running processes detected and ContinueOnProcessClosure is set. Skipping the close-apps dialog.", LogSeverity.Info);
+                if (stopProcessService)
+                {
+                    state.RunningProcessService!.Stop();
+                }
+                return CloseAppsDialogResult.Continue;
+            }
 
             // Announce the current countdown information.
             if (options.CountdownDuration is not null)
