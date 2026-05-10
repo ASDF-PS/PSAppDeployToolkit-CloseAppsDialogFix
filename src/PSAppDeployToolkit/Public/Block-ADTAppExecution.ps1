@@ -84,9 +84,9 @@ function Block-ADTAppExecution
 
         # Initialise function.
         Initialize-ADTFunction -Cmdlet $PSCmdlet -SessionState $ExecutionContext.SessionState
-        $taskName = $adtEnv.InvalidScheduledTaskNameCharsRegExPattern.Replace("$($adtEnv.appDeployToolkitName)_$($adtSession.InstallName)_BlockedApps", [System.String]::Empty)
         $adtEnv = Get-ADTEnvironmentTable
         $adtConfig = Get-ADTConfig
+        $taskName = $adtEnv.InvalidScheduledTaskNameCharsRegExPattern.Replace("$($adtEnv.appDeployToolkitName)_$($adtSession.InstallName)_BlockedApps", [System.String]::Empty)
 
         # Initialise the string table.
         $sessionState = if ($adtSession)
